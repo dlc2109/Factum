@@ -1,0 +1,2 @@
+# Framework utilizado para construir la API del backend
+Flask==3.1.3
