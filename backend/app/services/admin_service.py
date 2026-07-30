@@ -9,7 +9,7 @@ def create_admin_user(user_name, password):
     if not isinstance(user_name, str):
         raise ValueError("El nombre de usuario debe ser un texto.")
 
-    user_name = user_name.strip()
+    user_name = user_name.strip().lower()
 
     if not user_name:
         raise ValueError("El nombre de usuario no puede estar vacío.")
