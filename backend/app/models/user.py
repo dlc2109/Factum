@@ -1,4 +1,5 @@
 from ..database import database
+from werkzeug.security import generate_password_hash, check_password_hash
 
 # Representa al usuario administrador que puede acceder a Factum.
 class User(database.Model):
@@ -29,3 +30,36 @@ class User(database.Model):
         nullable=False,
         default=True
     )
+
+    # Valida, protege y guarda la contraseña recibida.
+    def set_password(self, password):
+        if not isinstance(password, str):
+            raise ValueError("La contraseña debe ser un texto.")
+
+        if not password.strip():
+            raise ValueError("La contraseña no puede estar vacía.")
+
+        if len(password) < 8:
+            raise ValueError(
+                "La contraseña debe tener al menos 8 caracteres."
+            )
+
+        if len(password) > 128:
+            raise ValueError(
+                "La contraseña no puede tener más de 128 caracteres."
+            )
+
+        self.password_hash = generate_password_hash(password)
+
+    # Comprueba si la contraseña recibida coincide con el hash guardado.
+    def check_password(self, password):
+        if not isinstance(password, str):
+            return False
+
+        if not password.strip():
+            return False
+
+        if not self.password_hash:
+            return False
+
+        return check_password_hash(self.password_hash, password)
